@@ -1,13 +1,17 @@
-# Cihaz yedekleri, kisisel veriler ve uretilen binary imajlar
+# Cihaz yedekleri, kisisel veriler ve gecici derleme ciktilari
 dumps/
 extracted/
 output/
-*.bin
 *.img
 *.uImage
-*.manifest
 *.log
 *.clean.txt
+
+# Sadece resmi firmware/ klasoru disindaki .bin ve .manifest dosyalarini yoksay
+*.bin
+*.manifest
+!firmware/**/*.bin
+!firmware/**/*.manifest
 
 # Python & sistem dosyalari
 __pycache__/

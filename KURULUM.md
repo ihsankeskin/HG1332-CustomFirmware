@@ -31,7 +31,12 @@ Bu rehber, Tilgin HG1332 cihazının mevcut yazılımını güvenli şekilde yed
 
 ---
 
-## 3. OpenWrt 24.10.0 Kaynak Kodunu Hazırlama ve Derleme
+## 3. Hazır İmajı Kullanma veya Sıfırdan Derleme
+
+Doğrudan kurulum yapmak istiyorsanız derleme adımını atlayıp depodaki hazır imajı kullanabilirsiniz:
+- `firmware/openwrt/openwrt-lantiq-xway-tilgin_hg1332-squashfs-sysupgrade.bin` (`8,913,702` bayt, CRC32 `b1ab3a90`)
+
+Kendiniz sıfırdan derlemek isterseniz aşağıdaki adımları izleyin:
 
 > **Not:** `tilgin_hg1332` profili U-Boot 1.1.5'in eski LZMA ve I-cache sınırlamaları nedeniyle `lzma-loader` (`0x82000000`) kullanacak şekilde yapılandırılmıştır (`openwrt/target/linux/lantiq/image/danube.mk`).
 

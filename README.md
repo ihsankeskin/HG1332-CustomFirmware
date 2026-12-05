@@ -62,7 +62,10 @@ HG1332-CustomFirmware/
 ├── README.md                   # Proje ve donanım genel bakışı
 ├── KURULUM.md                  # Adım adım yedekleme, derleme ve kurulum rehberi
 ├── docker/                     # ARM64/Linux OpenWrt derleme Docker ortamı
-├── docs/                       # Donanım inceleme, flash haritası ve RAM boot notları
+├── docs/                       # RESEARCH.md, donanım inceleme ve flash haritası
+├── firmware/
+│   ├── openwrt/                # Doğrudan yüklenebilir OpenWrt 24.10.0 sysupgrade imajı
+│   └── stock/                  # Kişisel veri içermeyen orijinal stok rootfs + appfs imajları
 ├── openwrt/
 │   ├── config.seed             # OpenWrt paket ve hedef seçim listesi
 │   ├── files/etc/uci-defaults/ # İlk açılış (tema, Türkçe, DoH, sysctl, Wi-Fi) betiği
@@ -72,6 +75,13 @@ HG1332-CustomFirmware/
 
 ---
 
+## Hazır Firmware Dosyaları
+
+- **OpenWrt 24.10.0 (Doğrudan Yüklenebilir):** [`firmware/openwrt/openwrt-lantiq-xway-tilgin_hg1332-squashfs-sysupgrade.bin`](firmware/openwrt/openwrt-lantiq-xway-tilgin_hg1332-squashfs-sysupgrade.bin) (`8,913,702` bayt, CRC32 `b1ab3a90`) — `SHA256SUMS` ve paket manifesti aynı klasörde yer alır.
+- **Orijinal Stok Bölümler (Kişisel Veri İçermez):** [`firmware/stock/hg1332_stock_rootfs.bin`](firmware/stock/hg1332_stock_rootfs.bin) (`6,815,744` bayt) ve [`firmware/stock/hg1332_stock_appfs.bin`](firmware/stock/hg1332_stock_appfs.bin) (`8,388,608` bayt). *(Not: `u-boot-env`, `Config-A/B/C` ve `Log` bölümleri cihaza özel gizli veriler içerdiği için paylaşılmaz.)*
+
+---
+
 ## Adım Adım Kurulum
 
-Tüm yedekleme, derleme, RAM testi ve flash kurulumu adımları için **[KURULUM.md](KURULUM.md)** dosyasına bakın.
+Tüm yedekleme, derleme ve flash kurulumu adımları için **[KURULUM.md](KURULUM.md)** dosyasına, ayrıntılı donanım analizi için **[docs/RESEARCH.md](docs/RESEARCH.md)** dosyasına bakın.
