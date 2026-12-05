@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// OpenWrt DTS Template for Tilgin HG1332 (Lantiq XWAY Danube / Twinpass)
+// Verified via UART bootlog: MIPS 24KEc 333MHz, 64MB RAM, 16MB CFI NOR @ 0xB0000000,
+// Lantiq PSB6970 TANTOS switch, Atheros AR9287 (168c:002d) PCI Wi-Fi.
+// NOTE: GPIO/LED pins, switch phy-mode, and AR9287 caldata offset remain TBD until flash dump inspection.
+
+/dts-v1/;
+
+#include "danube.dtsi"
+
+#include <dt-bindings/input/input.h>
+
+/ {
+	compatible = "tilgin,hg1332", "lantiq,xway", "lantiq,danube";
+	model = "Tilgin HG1332 (Turk Telekom)";
+
+	aliases {
+		led-boot = &led_power;
+		led-failsafe = &led_power;
+		led-running = &led_power;
+		led-upgrade = &led_power;
+	};
+
+	chosen {
+		bootargs = "console=ttyS1,115200";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x4000000>; /* Verified: 64 MiB DDR-DRAM */
+	};
+
+	gpio-leds {
+		compatible = "gpio-leds";
+
+		led_power: power {
+			label = "green:power";
+			/* gpios = <&gpio TBD GPIO_ACTIVE_LOW>; */
+		};
+	};
+
+	gpio-keys-polled {
+		compatible = "gpio-keys-polled";
+		poll-interval = <100>;
+
+		reset {
+			label = "reset";
+			linux,code = <KEY_RESTART>;
+			/* gpios = <&gpio TBD GPIO_ACTIVE_LOW>; */
+		};
+	};
+};
+
+&localbus {
+	flash@0 {
+		compatible = "lantiq,nor", "cfi-flash";
+		bank-width = <2>;
+		reg = <0 0x0 0x1000000>; /* Verified: 16 MiB @ 0xB0000000 */
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "u-boot";
+				reg = <0x000000 0x020000>;
+				read-only;
+			};
+
+			partition@20000 {
+				label = "u-boot-cont";
+				reg = <0x020000 0x020000>;
+				read-only;
+			};
+
+			partition@40000 {
+				label = "uboot-env";
+				reg = <0x040000 0x020000>;
+				read-only;
+			};
+
+			partition@60000 {
+				label = "uboot-env2";
+				reg = <0x060000 0x020000>;
+				read-only;
+			};
+
+			partition@80000 {
+				label = "config-a";
+				reg = <0x080000 0x020000>;
+				read-only;
+			};
+
+			partition@a0000 {
+				label = "config-b";
+				reg = <0x0a0000 0x020000>;
+				read-only;
+			};
+
+			partition@c0000 {
+				label = "config-c";
+				reg = <0x0c0000 0x020000>;
+				read-only;
+			};
+
+			partition@e0000 {
+				label = "misc-a";
+				reg = <0x0e0000 0x020000>;
+				read-only;
+			};
+
+			partition@100000 {
+				label = "log";
+				reg = <0x100000 0x020000>;
+				read-only;
+			};
+
+			/* Stock layout: rootfs (0x180000, 6.5M) + appfs (0x800000, 8M) */
+			partition@180000 {
+				label = "firmware";
+				reg = <0x180000 0xe80000>;
+			};
+		};
+	};
+};
+
+&etop {
+	status = "okay";
+	/* phy-mode = "rmii"; // TODO: Verify MII/RMII/RGMII for PSB6970 TANTOS */
+};
+
+&pci0 {
+	status = "okay";
+
+	wifi@168c,002d {
+		compatible = "pci168c,002d";
+		reg = <0x7000 0 0 0 0>;
+		/* TODO: Verify if AR9287 uses onboard EEPROM or flash caldata (owl-loader) */
+	};
+};

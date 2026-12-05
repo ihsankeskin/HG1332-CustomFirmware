@@ -1,0 +1,18 @@
+# Cihaz yedekleri, kisisel veriler ve uretilen binary imajlar
+dumps/
+extracted/
+output/
+*.bin
+*.img
+*.uImage
+*.manifest
+*.log
+*.clean.txt
+
+# Python & sistem dosyalari
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.swp
+*.tmp

@@ -1,0 +1,14 @@
+services:
+  hg1332-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: hg1332-customfirmware:arm64
+    platform: linux/arm64
+    container_name: hg1332-dev
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+      - /Volumes/HG1332-Build/openwrt:/openwrt
+    stdin_open: true
+    tty: true
